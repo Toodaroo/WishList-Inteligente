@@ -1,0 +1,78 @@
+Refine e evolua o aplicativo existente de wishlist para um nível profissional premium, mantendo toda a estrutura atual, porém melhorando significativamente o design, interatividade e experiência do usuário.
+
+OBJETIVO:
+Transformar a interface atual em um aplicativo moderno com sensação de produto pago (nível SaaS), mais fluido, elegante e interativo.
+
+MELHORIAS VISUAIS:
+
+1. Hierarquia visual:
+
+* Reduzir levemente o destaque do título principal
+* Dar mais foco visual para os cards de produtos
+* Melhorar contraste entre seções
+
+2. Cards de produtos:
+
+* Adicionar animação ao aparecer (fade + slide suave)
+* Hover com leve elevação (transform: translateY)
+* Sombra mais refinada (soft shadow)
+* Transição suave (0.2s a 0.3s)
+
+3. Microinterações:
+
+* Animação ao adicionar item (fade-in)
+* Animação ao remover (fade-out)
+* Botões com efeito de clique suave
+* Hover mais elegante nos botões
+
+4. Feedback visual:
+
+* Ao marcar como comprado:
+
+  * Aplicar blur leve ou reduzir opacidade
+  * Adicionar transição suave
+* Mostrar confirmação visual ao adicionar item
+
+5. Empty state (estado vazio):
+
+* Melhorar visual com ícone maior e mais estilizado
+* Adicionar animação leve (pulse ou float)
+* Tornar mais “acolhedor”
+
+6. Inputs e formulário:
+
+* Melhorar foco dos inputs (borda com glow roxo)
+* Animação ao focar
+* Espaçamento mais confortável
+
+7. Dashboard (resumo financeiro):
+
+* Adicionar leve gradiente nos cards
+* Animação ao atualizar valores
+* Números com leve destaque visual
+
+8. Responsividade:
+
+* Melhorar adaptação mobile
+* Transformar layout em coluna única no celular
+* Ajustar espaçamentos
+
+9. Animações globais:
+
+* Usar transitions suaves em todo o sistema
+* Evitar mudanças bruscas
+
+10. Sensação premium:
+
+* Interface deve parecer fluida e leve
+* Evitar elementos “duros” ou muito simples
+* Refinar espaçamentos e alinhamentos
+
+IMPORTANTE:
+
+* NÃO mudar a estrutura principal do projeto
+* NÃO quebrar funcionalidades existentes
+* Focar em refinamento e polimento visual
+
+RESULTADO ESPERADO:
+Um app com aparência de produto profissional, moderno, interativo e agradável de usar, com forte apelo visual e experiência fluida.

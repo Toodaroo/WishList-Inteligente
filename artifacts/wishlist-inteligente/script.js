@@ -17,6 +17,7 @@ const totalAltaElement = document.querySelector("#total-alta");
 const quantidadeItensElement = document.querySelector("#quantidade-itens");
 
 let produtos = carregarProdutos();
+let itemRecemAdicionadoId = null;
 
 const prioridadePeso = {
   Alta: 1,
@@ -61,6 +62,17 @@ function normalizarLink(link) {
   return `https://${link.trim()}`;
 }
 
+function atualizarTextoComAnimacao(elemento, texto) {
+  if (elemento.textContent === texto) {
+    return;
+  }
+
+  elemento.textContent = texto;
+  elemento.classList.remove("value-bump");
+  void elemento.offsetWidth;
+  elemento.classList.add("value-bump");
+}
+
 function mostrarFeedback(mensagem) {
   feedback.textContent = mensagem;
   feedback.classList.add("is-visible");
@@ -68,7 +80,7 @@ function mostrarFeedback(mensagem) {
   window.clearTimeout(mostrarFeedback.timeoutId);
   mostrarFeedback.timeoutId = window.setTimeout(() => {
     feedback.classList.remove("is-visible");
-  }, 2200);
+  }, 2400);
 }
 
 function adicionarProduto(event) {
@@ -93,13 +105,18 @@ function adicionarProduto(event) {
     criadoEm: Date.now(),
   };
 
+  itemRecemAdicionadoId = novoProduto.id;
   produtos.unshift(novoProduto);
   salvarProdutos();
   renderizarTudo();
   form.reset();
   prioridadeInput.value = "Alta";
   nomeInput.focus();
-  mostrarFeedback("Produto adicionado à sua wishlist.");
+  mostrarFeedback("Produto adicionado com sucesso à sua wishlist.");
+
+  window.setTimeout(() => {
+    itemRecemAdicionadoId = null;
+  }, 700);
 }
 
 function removerProduto(id) {
@@ -114,10 +131,12 @@ function removerProduto(id) {
     salvarProdutos();
     renderizarTudo();
     mostrarFeedback("Produto removido com sucesso.");
-  }, 230);
+  }, 250);
 }
 
 function alternarComprado(id) {
+  const produtoAtual = produtos.find((produto) => produto.id === id);
+
   produtos = produtos.map((produto) => {
     if (produto.id !== id) {
       return produto;
@@ -131,7 +150,7 @@ function alternarComprado(id) {
 
   salvarProdutos();
   renderizarTudo();
-  mostrarFeedback("Status do item atualizado.");
+  mostrarFeedback(produtoAtual?.comprado ? "Item voltou para a lista de desejos." : "Item marcado como comprado.");
 }
 
 function limparTudo() {
@@ -183,7 +202,7 @@ function obterProdutosVisiveis() {
 
 function criarCardProduto(produto) {
   const card = document.createElement("article");
-  card.className = `wish-card ${produto.comprado ? "comprado" : ""}`;
+  card.className = `wish-card ${produto.comprado ? "comprado" : ""} ${produto.id === itemRecemAdicionadoId ? "is-new" : ""}`;
   card.dataset.id = produto.id;
 
   const prioridadeClasse = produto.prioridade.toLowerCase().replace("é", "e");
@@ -232,9 +251,9 @@ function calcularResumo() {
     .filter((produto) => produto.prioridade === "Alta")
     .reduce((total, produto) => total + produto.preco, 0);
 
-  totalGeralElement.textContent = formatarMoeda(totalGeral);
-  totalAltaElement.textContent = formatarMoeda(totalAlta);
-  quantidadeItensElement.textContent = String(produtos.length);
+  atualizarTextoComAnimacao(totalGeralElement, formatarMoeda(totalGeral));
+  atualizarTextoComAnimacao(totalAltaElement, formatarMoeda(totalAlta));
+  atualizarTextoComAnimacao(quantidadeItensElement, String(produtos.length));
 }
 
 function renderizarTudo() {
