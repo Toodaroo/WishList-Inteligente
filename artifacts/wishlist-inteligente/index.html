@@ -14,127 +14,183 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237B2CBF'/%3E%3Cpath d='M32 48S14 37.8 14 25.5C14 18.9 19.1 15 24.4 15c3.4 0 6.1 1.7 7.6 4.1C33.5 16.7 36.2 15 39.6 15 44.9 15 50 18.9 50 25.5 50 37.8 32 48 32 48Z' fill='%23FFB3C6'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <main class="app-shell">
-      <section class="hero" aria-labelledby="page-title">
-        <div class="hero__content">
-          <span class="eyebrow">Wishlist inteligente</span>
-          <h1 id="page-title">Organize seus desejos de compra com leveza e estilo</h1>
+      <section id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
+        <div class="auth-visual">
+          <span class="eyebrow">Wishlist privada</span>
+          <h1 id="auth-title">Entre para acessar seus desejos salvos na nuvem</h1>
           <p>
-            Cadastre produtos, defina prioridades, acompanhe valores e transforme sua lista de desejos em um plano de compras bonito e fácil de usar.
+            Cada conta tem uma wishlist própria, sincronizada com segurança e pronta para acompanhar suas próximas compras.
           </p>
+          <div class="auth-benefits" aria-label="Benefícios">
+            <span>Dados por usuário</span>
+            <span>Firestore em nuvem</span>
+            <span>Login seguro</span>
+          </div>
         </div>
 
-        <div class="summary-panel" aria-label="Resumo financeiro">
-          <article class="summary-card summary-card--primary">
-            <span>Total geral</span>
-            <strong id="total-geral">R$ 0,00</strong>
-          </article>
-          <article class="summary-card">
-            <span>Alta prioridade</span>
-            <strong id="total-alta">R$ 0,00</strong>
-          </article>
-          <article class="summary-card">
-            <span>Itens na lista</span>
-            <strong id="quantidade-itens">0</strong>
-          </article>
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Autenticação">
+            <button id="login-tab" class="auth-tab is-active" type="button">Login</button>
+            <button id="signup-tab" class="auth-tab" type="button">Criar conta</button>
+          </div>
+
+          <form id="auth-form" class="auth-form" autocomplete="on">
+            <div class="section-heading">
+              <span id="auth-mode-label">Acessar conta</span>
+              <h2 id="auth-heading">Bem-vinda de volta</h2>
+            </div>
+
+            <label class="field">
+              <span>Email</span>
+              <input id="auth-email" type="email" placeholder="seu@email.com" autocomplete="email" required />
+            </label>
+
+            <label class="field">
+              <span>Senha</span>
+              <input id="auth-password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" minlength="6" required />
+            </label>
+
+            <button id="auth-submit" class="primary-button" type="submit">Entrar</button>
+            <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
 
-      <section class="workspace">
-        <aside class="form-card" aria-labelledby="form-title">
-          <div class="section-heading">
-            <span>Adicionar novo desejo</span>
-            <h2 id="form-title">Produto dos sonhos</h2>
+      <section id="wishlist-app" class="wishlist-app is-hidden">
+        <div class="user-bar">
+          <div>
+            <span>Sessão ativa</span>
+            <strong id="user-email">Usuário</strong>
+          </div>
+          <button id="logout-button" class="ghost-button" type="button">Sair</button>
+        </div>
+
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero__content">
+            <span class="eyebrow">Wishlist inteligente</span>
+            <h1 id="page-title">Organize seus desejos de compra com leveza e estilo</h1>
+            <p>
+              Cadastre produtos, defina prioridades, acompanhe valores e transforme sua lista de desejos em um plano de compras bonito e fácil de usar.
+            </p>
           </div>
 
-          <form id="wishlist-form" autocomplete="off">
-            <label class="field">
-              <span>Nome do produto</span>
-              <input id="nome" type="text" placeholder="Ex: Bolsa lilás" required />
-            </label>
+          <div class="summary-panel" aria-label="Resumo financeiro">
+            <article class="summary-card summary-card--primary">
+              <span>Total geral</span>
+              <strong id="total-geral">R$ 0,00</strong>
+            </article>
+            <article class="summary-card">
+              <span>Alta prioridade</span>
+              <strong id="total-alta">R$ 0,00</strong>
+            </article>
+            <article class="summary-card">
+              <span>Itens na lista</span>
+              <strong id="quantidade-itens">0</strong>
+            </article>
+          </div>
+        </section>
 
-            <label class="field">
-              <span>Preço</span>
-              <input
-                id="preco"
-                type="number"
-                min="0"
-                step="0.01"
-                placeholder="Ex: 249.90"
-                required
-              />
-            </label>
-
-            <label class="field">
-              <span>Prioridade</span>
-              <select id="prioridade" required>
-                <option value="Alta">Alta</option>
-                <option value="Média">Média</option>
-                <option value="Baixa">Baixa</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>Categoria opcional</span>
-              <input id="categoria" type="text" placeholder="Ex: Moda, beleza, casa" />
-            </label>
-
-            <label class="field">
-              <span>Link opcional</span>
-              <input id="link" type="url" placeholder="https://loja.com/produto" />
-            </label>
-
-            <button class="primary-button" type="submit">Adicionar à wishlist</button>
-          </form>
-        </aside>
-
-        <section class="list-area" aria-labelledby="list-title">
-          <div class="toolbar">
+        <section class="workspace">
+          <aside class="form-card" aria-labelledby="form-title">
             <div class="section-heading">
-              <span>Minha coleção</span>
-              <h2 id="list-title">Desejos cadastrados</h2>
+              <span>Adicionar novo desejo</span>
+              <h2 id="form-title">Produto dos sonhos</h2>
             </div>
 
-            <div class="controls" aria-label="Controles da lista">
-              <label>
-                Filtrar
-                <select id="filtro-prioridade">
-                  <option value="Todas">Todas</option>
+            <form id="wishlist-form" autocomplete="off">
+              <label class="field">
+                <span>Nome do produto</span>
+                <input id="nome" type="text" placeholder="Ex: Bolsa lilás" required />
+              </label>
+
+              <label class="field">
+                <span>Preço</span>
+                <input
+                  id="preco"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="Ex: 249.90"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span>Prioridade</span>
+                <select id="prioridade" required>
                   <option value="Alta">Alta</option>
                   <option value="Média">Média</option>
                   <option value="Baixa">Baixa</option>
                 </select>
               </label>
 
-              <label>
-                Ordenar
-                <select id="ordenacao">
-                  <option value="recentes">Mais recentes</option>
-                  <option value="preco-maior">Maior preço</option>
-                  <option value="preco-menor">Menor preço</option>
-                  <option value="prioridade">Prioridade</option>
-                </select>
+              <label class="field">
+                <span>Categoria opcional</span>
+                <input id="categoria" type="text" placeholder="Ex: Moda, beleza, casa" />
               </label>
 
-              <button id="limpar-tudo" class="ghost-button" type="button">Limpar tudo</button>
+              <label class="field">
+                <span>Link opcional</span>
+                <input id="link" type="url" placeholder="https://loja.com/produto" />
+              </label>
+
+              <button class="primary-button" type="submit">Adicionar à wishlist</button>
+            </form>
+          </aside>
+
+          <section class="list-area" aria-labelledby="list-title">
+            <div class="toolbar">
+              <div class="section-heading">
+                <span>Minha coleção</span>
+                <h2 id="list-title">Desejos cadastrados</h2>
+              </div>
+
+              <div class="controls" aria-label="Controles da lista">
+                <label>
+                  Filtrar
+                  <select id="filtro-prioridade">
+                    <option value="Todas">Todas</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Média">Média</option>
+                    <option value="Baixa">Baixa</option>
+                  </select>
+                </label>
+
+                <label>
+                  Ordenar
+                  <select id="ordenacao">
+                    <option value="recentes">Mais recentes</option>
+                    <option value="preco-maior">Maior preço</option>
+                    <option value="preco-menor">Menor preço</option>
+                    <option value="prioridade">Prioridade</option>
+                  </select>
+                </label>
+
+                <button id="limpar-tudo" class="ghost-button" type="button">Limpar tudo</button>
+              </div>
             </div>
-          </div>
 
-          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
-          <div id="cards-container" class="cards-grid"></div>
+            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+            <div id="cards-container" class="cards-grid"></div>
 
-          <div id="empty-state" class="empty-state">
-            <div class="empty-state__icon">♡</div>
-            <h3>Sua wishlist está prontinha para começar</h3>
-            <p>Adicione o primeiro produto para visualizar seus desejos em cards elegantes.</p>
-          </div>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-state__icon">♡</div>
+              <h3>Sua wishlist está prontinha para começar</h3>
+              <p>Adicione o primeiro produto para visualizar seus desejos em cards elegantes.</p>
+            </div>
+          </section>
         </section>
       </section>
     </main>
 
-    <script src="./script.js"></script>
+    <script type="module" src="./script.js"></script>
   </body>
 </html>

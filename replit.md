@@ -7,9 +7,12 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ## Current App
 
 - **Wishlist Inteligente** (`artifacts/wishlist-inteligente`) is a standalone web wishlist app served at `/`.
-- The app uses plain HTML, CSS, and JavaScript in `index.html`, `style.css`, and `script.js`.
-- Wishlist data is stored client-side with LocalStorage; no backend or database is required for the current feature set.
-- Core features: add products with price/priority/category/link, responsive product cards, mark as purchased, remove items, financial summary, filter by priority, sort by price/priority/recent, and clear all.
+- The app uses plain HTML, CSS, and JavaScript in `index.html`, `style.css`, and modular JavaScript files.
+- Wishlist data now uses Firebase Authentication and Firestore instead of LocalStorage.
+- Firebase config is read from Vite environment variables: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, and `VITE_FIREBASE_APP_ID`.
+- Firestore user item path: `users/{userId}/items/{itemId}`.
+- Security rules are included in `artifacts/wishlist-inteligente/firestore.rules` and must be applied in the Firebase project.
+- Core features: email/password signup and login, logout, add products with price/priority/category/link, responsive product cards, mark as purchased, remove items, financial summary, filter by priority, sort by price/priority/recent, and clear all.
 
 ## Stack
 
@@ -22,7 +25,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
-- **Frontend app**: Vite static web app with HTML5, CSS3, and vanilla JavaScript
+- **Frontend app**: Vite static web app with HTML5, CSS3, vanilla JavaScript, Firebase Auth, and Firestore
 
 ## Key Commands
 

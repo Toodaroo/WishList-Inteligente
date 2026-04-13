@@ -1,5 +1,26 @@
-const STORAGE_KEY = "wishlist-inteligente-produtos";
+import { createAccount, getAuthErrorMessage, loginWithEmail, logoutUser, observeUser } from "./auth.js";
+import { isFirebaseConfigured } from "./firebase.js";
+import {
+  addUserItem,
+  deleteAllUserItems,
+  deleteUserItem,
+  fetchUserItems,
+  updateUserItem,
+} from "./wishlist-store.js";
 
+const authScreen = document.querySelector("#auth-screen");
+const wishlistApp = document.querySelector("#wishlist-app");
+const authForm = document.querySelector("#auth-form");
+const authEmailInput = document.querySelector("#auth-email");
+const authPasswordInput = document.querySelector("#auth-password");
+const authSubmitButton = document.querySelector("#auth-submit");
+const authMessage = document.querySelector("#auth-message");
+const loginTab = document.querySelector("#login-tab");
+const signupTab = document.querySelector("#signup-tab");
+const authModeLabel = document.querySelector("#auth-mode-label");
+const authHeading = document.querySelector("#auth-heading");
+const logoutButton = document.querySelector("#logout-button");
+const userEmailElement = document.querySelector("#user-email");
 const form = document.querySelector("#wishlist-form");
 const nomeInput = document.querySelector("#nome");
 const precoInput = document.querySelector("#preco");
@@ -16,7 +37,9 @@ const totalGeralElement = document.querySelector("#total-geral");
 const totalAltaElement = document.querySelector("#total-alta");
 const quantidadeItensElement = document.querySelector("#quantidade-itens");
 
-let produtos = carregarProdutos();
+let produtos = [];
+let currentUser = null;
+let authMode = "login";
 let itemRecemAdicionadoId = null;
 
 const prioridadePeso = {
@@ -25,22 +48,37 @@ const prioridadePeso = {
   Baixa: 3,
 };
 
-function carregarProdutos() {
-  const dadosSalvos = localStorage.getItem(STORAGE_KEY);
-
-  if (!dadosSalvos) {
-    return [];
-  }
-
-  try {
-    return JSON.parse(dadosSalvos);
-  } catch {
-    return [];
-  }
+function setLoading(element, isLoading, textWhenLoading, textWhenIdle) {
+  element.disabled = isLoading;
+  element.textContent = isLoading ? textWhenLoading : textWhenIdle;
 }
 
-function salvarProdutos() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos));
+function showAuthMessage(message, type = "info") {
+  authMessage.textContent = message;
+  authMessage.dataset.type = type;
+  authMessage.classList.toggle("is-visible", Boolean(message));
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isLogin = mode === "login";
+
+  loginTab.classList.toggle("is-active", isLogin);
+  signupTab.classList.toggle("is-active", !isLogin);
+  authModeLabel.textContent = isLogin ? "Acessar conta" : "Criar acesso";
+  authHeading.textContent = isLogin ? "Bem-vinda de volta" : "Crie sua conta";
+  authSubmitButton.textContent = isLogin ? "Entrar" : "Criar conta";
+  showAuthMessage("");
+}
+
+function showAuthScreen() {
+  authScreen.classList.remove("is-hidden");
+  wishlistApp.classList.add("is-hidden");
+}
+
+function showWishlistApp() {
+  wishlistApp.classList.remove("is-hidden");
+  authScreen.classList.add("is-hidden");
 }
 
 function formatarMoeda(valor) {
@@ -83,8 +121,28 @@ function mostrarFeedback(mensagem) {
   }, 2400);
 }
 
-function adicionarProduto(event) {
+async function carregarProdutosDoUsuario(user) {
+  currentUser = user;
+  userEmailElement.textContent = user.email || "Usuário";
+  showWishlistApp();
+
+  try {
+    produtos = await fetchUserItems(user.uid);
+    renderizarTudo();
+  } catch (error) {
+    produtos = [];
+    renderizarTudo();
+    mostrarFeedback(error.message || "Não foi possível carregar seus itens.");
+  }
+}
+
+async function adicionarProduto(event) {
   event.preventDefault();
+
+  if (!currentUser) {
+    mostrarFeedback("Faça login para adicionar produtos.");
+    return;
+  }
 
   const nome = nomeInput.value.trim();
   const preco = Number(precoInput.value);
@@ -95,65 +153,103 @@ function adicionarProduto(event) {
   }
 
   const novoProduto = {
-    id: crypto.randomUUID(),
     nome,
     preco,
     prioridade: prioridadeInput.value,
     categoria: categoriaInput.value.trim(),
     link: normalizarLink(linkInput.value),
     comprado: false,
-    criadoEm: Date.now(),
   };
 
-  itemRecemAdicionadoId = novoProduto.id;
-  produtos.unshift(novoProduto);
-  salvarProdutos();
-  renderizarTudo();
-  form.reset();
-  prioridadeInput.value = "Alta";
-  nomeInput.focus();
-  mostrarFeedback("Produto adicionado com sucesso à sua wishlist.");
+  const submitButton = form.querySelector("button[type='submit']");
+  setLoading(submitButton, true, "Salvando...", "Adicionar à wishlist");
 
-  window.setTimeout(() => {
-    itemRecemAdicionadoId = null;
-  }, 700);
+  try {
+    const produtoSalvo = await addUserItem(currentUser.uid, novoProduto);
+    itemRecemAdicionadoId = produtoSalvo.id;
+    produtos.unshift(produtoSalvo);
+    renderizarTudo();
+    form.reset();
+    prioridadeInput.value = "Alta";
+    nomeInput.focus();
+    mostrarFeedback("Produto salvo na sua wishlist em nuvem.");
+
+    window.setTimeout(() => {
+      itemRecemAdicionadoId = null;
+    }, 700);
+  } catch (error) {
+    mostrarFeedback(error.message || "Não foi possível salvar o produto.");
+  } finally {
+    setLoading(submitButton, false, "Salvando...", "Adicionar à wishlist");
+  }
 }
 
-function removerProduto(id) {
+async function removerProduto(id) {
+  if (!currentUser) {
+    return;
+  }
+
   const card = document.querySelector(`[data-id="${id}"]`);
 
   if (card) {
     card.classList.add("is-removing");
   }
 
-  window.setTimeout(() => {
-    produtos = produtos.filter((produto) => produto.id !== id);
-    salvarProdutos();
-    renderizarTudo();
-    mostrarFeedback("Produto removido com sucesso.");
-  }, 250);
-}
+  try {
+    await deleteUserItem(currentUser.uid, id);
 
-function alternarComprado(id) {
-  const produtoAtual = produtos.find((produto) => produto.id === id);
-
-  produtos = produtos.map((produto) => {
-    if (produto.id !== id) {
-      return produto;
+    window.setTimeout(() => {
+      produtos = produtos.filter((produto) => produto.id !== id);
+      renderizarTudo();
+      mostrarFeedback("Produto removido do Firestore.");
+    }, 250);
+  } catch (error) {
+    if (card) {
+      card.classList.remove("is-removing");
     }
 
-    return {
-      ...produto,
-      comprado: !produto.comprado,
-    };
-  });
-
-  salvarProdutos();
-  renderizarTudo();
-  mostrarFeedback(produtoAtual?.comprado ? "Item voltou para a lista de desejos." : "Item marcado como comprado.");
+    mostrarFeedback(error.message || "Não foi possível remover o produto.");
+  }
 }
 
-function limparTudo() {
+async function alternarComprado(id) {
+  if (!currentUser) {
+    return;
+  }
+
+  const produtoAtual = produtos.find((produto) => produto.id === id);
+
+  if (!produtoAtual) {
+    return;
+  }
+
+  const novoStatus = !produtoAtual.comprado;
+
+  try {
+    await updateUserItem(currentUser.uid, id, { comprado: novoStatus });
+    produtos = produtos.map((produto) => {
+      if (produto.id !== id) {
+        return produto;
+      }
+
+      return {
+        ...produto,
+        comprado: novoStatus,
+      };
+    });
+
+    renderizarTudo();
+    mostrarFeedback(novoStatus ? "Item marcado como comprado." : "Item voltou para a lista de desejos.");
+  } catch (error) {
+    mostrarFeedback(error.message || "Não foi possível atualizar o item.");
+  }
+}
+
+async function limparTudo() {
+  if (!currentUser) {
+    return;
+  }
+
   if (produtos.length === 0) {
     mostrarFeedback("Sua wishlist já está vazia.");
     return;
@@ -165,10 +261,14 @@ function limparTudo() {
     return;
   }
 
-  produtos = [];
-  salvarProdutos();
-  renderizarTudo();
-  mostrarFeedback("Todos os produtos foram removidos.");
+  try {
+    await deleteAllUserItems(currentUser.uid, produtos);
+    produtos = [];
+    renderizarTudo();
+    mostrarFeedback("Todos os produtos foram removidos da nuvem.");
+  } catch (error) {
+    mostrarFeedback(error.message || "Não foi possível limpar a wishlist.");
+  }
 }
 
 function obterProdutosVisiveis() {
@@ -261,9 +361,64 @@ function renderizarTudo() {
   renderizarCards();
 }
 
+async function handleAuthSubmit(event) {
+  event.preventDefault();
+
+  const email = authEmailInput.value.trim();
+  const password = authPasswordInput.value;
+  const idleText = authMode === "login" ? "Entrar" : "Criar conta";
+
+  setLoading(authSubmitButton, true, "Aguarde...", idleText);
+  showAuthMessage("");
+
+  try {
+    if (authMode === "login") {
+      await loginWithEmail(email, password);
+    } else {
+      await createAccount(email, password);
+    }
+
+    authForm.reset();
+  } catch (error) {
+    showAuthMessage(getAuthErrorMessage(error), "error");
+  } finally {
+    setLoading(authSubmitButton, false, "Aguarde...", idleText);
+  }
+}
+
+async function handleLogout() {
+  try {
+    await logoutUser();
+  } catch (error) {
+    mostrarFeedback(error.message || "Não foi possível sair da conta.");
+  }
+}
+
 form.addEventListener("submit", adicionarProduto);
 filtroPrioridade.addEventListener("change", renderizarCards);
 ordenacao.addEventListener("change", renderizarCards);
 limparTudoButton.addEventListener("click", limparTudo);
+authForm.addEventListener("submit", handleAuthSubmit);
+loginTab.addEventListener("click", () => setAuthMode("login"));
+signupTab.addEventListener("click", () => setAuthMode("signup"));
+logoutButton.addEventListener("click", handleLogout);
 
+setAuthMode("login");
+showAuthScreen();
 renderizarTudo();
+
+if (isFirebaseConfigured) {
+  observeUser((user) => {
+    if (user) {
+      carregarProdutosDoUsuario(user);
+      return;
+    }
+
+    currentUser = null;
+    produtos = [];
+    renderizarTudo();
+    showAuthScreen();
+  });
+} else {
+  showAuthMessage("Configure o Firebase para ativar login e dados em nuvem.", "error");
+}
