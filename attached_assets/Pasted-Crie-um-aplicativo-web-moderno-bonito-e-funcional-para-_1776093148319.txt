@@ -1,0 +1,125 @@
+Crie um aplicativo web moderno, bonito e funcional para gerenciamento de desejos de compra (wishlist inteligente), com foco em experiência do usuário e design premium.
+
+OBJETIVO:
+O sistema deve permitir que o usuário adicione produtos que deseja comprar, organizar por prioridade e visualizar o custo total, com uma interface elegante, fluida e com estética feminina moderna (tema roxo/lilás).
+
+TECNOLOGIAS:
+
+* HTML5
+* CSS3 (usar boas práticas e organização)
+* JavaScript puro (sem frameworks)
+* Separar em 3 arquivos: index.html, style.css, script.js
+
+FOCO PRINCIPAL:
+
+* Interface visual (design é prioridade máxima)
+* Experiência do usuário simples e agradável
+* Código limpo e organizado
+
+FUNCIONALIDADES:
+
+1. Cadastro de produto:
+
+* Nome do produto
+* Preço (formato monetário)
+* Prioridade (Alta, Média, Baixa)
+* Categoria (campo opcional)
+* Link (opcional)
+
+2. Exibição:
+
+* Mostrar os produtos em formato de CARDS modernos (grid responsivo)
+* Cada card deve conter:
+
+  * Nome destacado
+  * Preço bem visível
+  * Tag de prioridade com cor
+  * Botão de remover
+  * Botão de marcar como comprado
+
+3. Prioridade visual:
+
+* Alta → roxo forte (#7B2CBF)
+* Média → lilás (#CDB4DB)
+* Baixa → cinza claro (#E0E0E0)
+
+4. Estado do item:
+
+* Item comprado deve ficar visualmente diferente (ex: opacidade menor + riscado)
+
+5. Resumo financeiro no topo:
+
+* Total geral (soma de todos os produtos)
+* Total apenas de alta prioridade
+* Quantidade de itens
+
+6. Persistência:
+
+* Salvar e carregar dados usando LocalStorage automaticamente
+
+7. Interações:
+
+* Animação suave ao adicionar/remover itens
+* Efeito hover nos cards
+* Feedback visual ao clicar
+
+DESIGN (EXTREMAMENTE IMPORTANTE):
+
+Criar uma interface moderna, com aparência de aplicativo premium:
+
+* Paleta:
+
+  * Roxo principal: #7B2CBF
+  * Lilás suave: #CDB4DB
+  * Fundo: #F8F0FF
+  * Destaque: #FFB3C6
+
+* Estilo:
+
+  * Bordas arredondadas (12px ou mais)
+  * Sombras suaves (box-shadow elegante)
+  * Layout espaçado e organizado
+  * Grid responsivo (adaptar bem no celular)
+
+* Tipografia:
+
+  * Usar fonte moderna (Google Fonts - Poppins ou similar)
+
+* Layout:
+
+  * Header com título e resumo financeiro
+  * Área de formulário elegante
+  * Área de cards bem distribuída
+
+EXPERIÊNCIA DO USUÁRIO:
+
+* Interface intuitiva (sem confusão)
+* Botões claros e acessíveis
+* Espaçamento confortável
+* Visual “clean” e agradável
+
+QUALIDADE DO CÓDIGO:
+
+* Código organizado e comentado
+* Funções separadas (adicionar, remover, renderizar, calcular total)
+* Evitar código bagunçado ou repetitivo
+
+EXTRAS (SE POSSÍVEL):
+
+* Filtro por prioridade
+* Ordenação por preço
+* Botão “limpar tudo”
+* Animações leves com CSS
+
+IMPORTANTE:
+
+* Não criar layout simples ou básico
+* Não usar estilo padrão sem customização
+* O resultado deve parecer um app real, não um projeto iniciante
+
+SAÍDA:
+Fornecer o código completo e funcional dos arquivos:
+
+* index.html
+* style.css
+* script.js
