@@ -4,26 +4,22 @@ import {
   deleteDoc,
   doc,
   getDocs,
+  getFirestore,
   orderBy,
   query,
   serverTimestamp,
   updateDoc,
   writeBatch,
-} from "firebase/firestore";
-import { db, isFirebaseConfigured } from "./firebase.js";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { app } from "./firebase.js";
 
-function ensureStoreReady() {
-  if (!isFirebaseConfigured || !db) {
-    throw new Error("Firestore ainda não foi configurado neste app.");
-  }
-}
+const db = getFirestore(app);
 
 function itemsCollection(userId) {
   return collection(db, "users", userId, "items");
 }
 
 export async function fetchUserItems(userId) {
-  ensureStoreReady();
   const itemsQuery = query(itemsCollection(userId), orderBy("criadoEm", "desc"));
   const snapshot = await getDocs(itemsQuery);
 
@@ -44,7 +40,6 @@ export async function fetchUserItems(userId) {
 }
 
 export async function addUserItem(userId, item) {
-  ensureStoreReady();
   const createdAt = Date.now();
   const docRef = await addDoc(itemsCollection(userId), {
     ...item,
@@ -59,18 +54,15 @@ export async function addUserItem(userId, item) {
   };
 }
 
-export async function updateUserItem(userId, itemId, updates) {
-  ensureStoreReady();
-  await updateDoc(doc(db, "users", userId, "items", itemId), updates);
-}
-
 export async function deleteUserItem(userId, itemId) {
-  ensureStoreReady();
   await deleteDoc(doc(db, "users", userId, "items", itemId));
 }
 
+export async function updateUserItem(userId, itemId, data) {
+  await updateDoc(doc(db, "users", userId, "items", itemId), data);
+}
+
 export async function deleteAllUserItems(userId, items) {
-  ensureStoreReady();
   const batch = writeBatch(db);
 
   items.forEach((item) => {

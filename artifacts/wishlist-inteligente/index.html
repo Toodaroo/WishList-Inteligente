@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -22,12 +22,19 @@
   </head>
   <body>
     <main class="app-shell">
-      <section id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
+      <section
+        id="auth-screen"
+        class="auth-screen"
+        aria-labelledby="auth-title"
+      >
         <div class="auth-visual">
           <span class="eyebrow">Wishlist privada</span>
-          <h1 id="auth-title">Entre para acessar seus desejos salvos na nuvem</h1>
+          <h1 id="auth-title">
+            Entre para acessar seus desejos salvos na nuvem
+          </h1>
           <p>
-            Cada conta tem uma wishlist própria, sincronizada com segurança e pronta para acompanhar suas próximas compras.
+            Cada conta tem uma wishlist própria, sincronizada com segurança e
+            pronta para acompanhar suas próximas compras.
           </p>
           <div class="auth-benefits" aria-label="Benefícios">
             <span>Dados por usuário</span>
@@ -38,8 +45,12 @@
 
         <div class="auth-card">
           <div class="auth-tabs" role="tablist" aria-label="Autenticação">
-            <button id="login-tab" class="auth-tab is-active" type="button">Login</button>
-            <button id="signup-tab" class="auth-tab" type="button">Criar conta</button>
+            <button id="login-tab" class="auth-tab is-active" type="button">
+              Login
+            </button>
+            <button id="signup-tab" class="auth-tab" type="button">
+              Criar conta
+            </button>
           </div>
 
           <form id="auth-form" class="auth-form" autocomplete="on">
@@ -50,16 +61,36 @@
 
             <label class="field">
               <span>Email</span>
-              <input id="auth-email" type="email" placeholder="seu@email.com" autocomplete="email" required />
+              <input
+                id="auth-email"
+                type="email"
+                placeholder="seu@email.com"
+                autocomplete="email"
+                required
+              />
             </label>
 
             <label class="field">
               <span>Senha</span>
-              <input id="auth-password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" minlength="6" required />
+              <input
+                id="auth-password"
+                type="password"
+                placeholder="Mínimo 6 caracteres"
+                autocomplete="current-password"
+                minlength="6"
+                required
+              />
             </label>
 
-            <button id="auth-submit" class="primary-button" type="submit">Entrar</button>
-            <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+            <button id="auth-submit" class="primary-button" type="submit">
+              Entrar
+            </button>
+            <p
+              id="auth-message"
+              class="auth-message"
+              role="status"
+              aria-live="polite"
+            ></p>
           </form>
         </div>
       </section>
@@ -70,15 +101,21 @@
             <span>Sessão ativa</span>
             <strong id="user-email">Usuário</strong>
           </div>
-          <button id="logout-button" class="ghost-button" type="button">Sair</button>
+          <button id="logout-button" class="ghost-button" type="button">
+            Sair
+          </button>
         </div>
 
         <section class="hero" aria-labelledby="page-title">
           <div class="hero__content">
             <span class="eyebrow">Wishlist inteligente</span>
-            <h1 id="page-title">Organize seus desejos de compra com leveza e estilo</h1>
+            <h1 id="page-title">
+              Organize seus desejos de compra com leveza e estilo
+            </h1>
             <p>
-              Cadastre produtos, defina prioridades, acompanhe valores e transforme sua lista de desejos em um plano de compras bonito e fácil de usar.
+              Cadastre produtos, defina prioridades, acompanhe valores e
+              transforme sua lista de desejos em um plano de compras bonito e
+              fácil de usar.
             </p>
           </div>
 
@@ -108,7 +145,12 @@
             <form id="wishlist-form" autocomplete="off">
               <label class="field">
                 <span>Nome do produto</span>
-                <input id="nome" type="text" placeholder="Ex: Bolsa lilás" required />
+                <input
+                  id="nome"
+                  type="text"
+                  placeholder="Ex: Bolsa lilás"
+                  required
+                />
               </label>
 
               <label class="field">
@@ -134,15 +176,25 @@
 
               <label class="field">
                 <span>Categoria opcional</span>
-                <input id="categoria" type="text" placeholder="Ex: Moda, beleza, casa" />
+                <input
+                  id="categoria"
+                  type="text"
+                  placeholder="Ex: Moda, beleza, casa"
+                />
               </label>
 
               <label class="field">
                 <span>Link opcional</span>
-                <input id="link" type="url" placeholder="https://loja.com/produto" />
+                <input
+                  id="link"
+                  type="url"
+                  placeholder="https://loja.com/produto"
+                />
               </label>
 
-              <button class="primary-button" type="submit">Adicionar à wishlist</button>
+              <button class="primary-button" type="submit">
+                Adicionar à wishlist
+              </button>
             </form>
           </aside>
 
@@ -174,23 +226,33 @@
                   </select>
                 </label>
 
-                <button id="limpar-tudo" class="ghost-button" type="button">Limpar tudo</button>
+                <button id="limpar-tudo" class="ghost-button" type="button">
+                  Limpar tudo
+                </button>
               </div>
             </div>
 
-            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+            <div
+              id="feedback"
+              class="feedback"
+              role="status"
+              aria-live="polite"
+            ></div>
             <div id="cards-container" class="cards-grid"></div>
 
             <div id="empty-state" class="empty-state">
               <div class="empty-state__icon">♡</div>
               <h3>Sua wishlist está prontinha para começar</h3>
-              <p>Adicione o primeiro produto para visualizar seus desejos em cards elegantes.</p>
+              <p>
+                Adicione o primeiro produto para visualizar seus desejos em
+                cards elegantes.
+              </p>
             </div>
           </section>
         </section>
       </section>
     </main>
 
-    <script type="module" src="./script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>

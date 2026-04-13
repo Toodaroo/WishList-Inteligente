@@ -1,0 +1,99 @@
+Analise o projeto atual e faça a integração completa e correta do Firebase (Authentication + Firestore) utilizando o SDK modular moderno, sem quebrar a estrutura existente.
+
+CONTEXTO:
+O projeto já possui arquitetura modular com os arquivos:
+
+* script.js (arquivo principal)
+* auth.js (autenticação)
+* firebase.js (configuração)
+* wishlist-store.js (operações de banco)
+
+OBJETIVO:
+Corrigir, completar e garantir que todo o sistema funcione com Firebase de forma estável.
+
+REQUISITOS:
+
+1. firebase.js:
+
+* Inicializar o Firebase corretamente usando initializeApp
+* Exportar a instância do app
+* Garantir que exista a variável exportada:
+  export const isFirebaseConfigured = true;
+
+2. auth.js:
+
+* Implementar corretamente:
+
+  * createAccount(email, password)
+  * loginWithEmail(email, password)
+  * logoutUser()
+  * observeUser(callback)
+  * getAuthErrorMessage(error)
+* Utilizar Firebase Auth (SDK modular)
+* Garantir tratamento de erros amigável
+
+3. wishlist-store.js:
+
+* Implementar Firestore corretamente usando SDK modular
+* Criar funções:
+
+  * fetchUserItems(userId)
+  * addUserItem(userId, item)
+  * deleteUserItem(userId, itemId)
+  * updateUserItem(userId, itemId, data)
+  * deleteAllUserItems(userId, items)
+* Estrutura do banco:
+  users/{userId}/items/{itemId}
+
+4. Integração geral:
+
+* Garantir que script.js funcione com esses módulos sem erro
+* Não modificar lógica principal do script.js
+* Apenas corrigir incompatibilidades se existirem
+
+5. Imports:
+
+* Usar imports via CDN:
+  https://www.gstatic.com/firebasejs/10.7.1/...
+* Garantir que todos os arquivos usem "type=module"
+
+6. HTML:
+
+* Garantir que o script principal esteja assim:
+
+  <script type="module" src="script.js"></script>
+
+7. Correções automáticas:
+
+* Corrigir qualquer erro de import/export
+* Corrigir erros de async/await
+* Garantir que não existam funções quebradas
+
+8. UX:
+
+* Não alterar layout existente
+* Não remover funcionalidades atuais
+
+IMPORTANTE:
+
+* NÃO recriar o projeto do zero
+* NÃO apagar código existente sem necessidade
+* APENAS corrigir e integrar Firebase corretamente
+
+RESULTADO ESPERADO:
+
+* Login funcionando
+* Cadastro funcionando
+* Logout funcionando
+* Itens sendo salvos no Firestore
+* Cada usuário acessando apenas seus dados
+* Nenhum erro no console
+
+SAÍDA:
+
+* Fornecer os arquivos completos corrigidos:
+
+  * firebase.js
+  * auth.js
+  * wishlist-store.js
+* Explicar brevemente o que foi ajustado

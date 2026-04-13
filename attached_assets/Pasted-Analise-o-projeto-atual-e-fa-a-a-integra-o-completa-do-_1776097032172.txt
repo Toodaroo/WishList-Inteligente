@@ -1,0 +1,125 @@
+Analise o projeto atual e faça a integração completa do Firebase (Authentication + Firestore) utilizando o SDK modular moderno, respeitando a estrutura existente do projeto.
+
+CONTEXTO:
+O projeto já está estruturado com:
+
+* script.js (lógica principal do app)
+* auth.js (autenticação)
+* firebase.js (configuração do Firebase)
+* wishlist-store.js (operações do banco)
+
+IMPORTANTE:
+O arquivo firebase.js já contém a configuração do Firebase e a inicialização com initializeApp.
+
+REGRAS CRÍTICAS (NÃO QUEBRAR ISSO):
+
+* NÃO recriar firebaseConfig
+* NÃO inicializar Firebase novamente
+* SEMPRE importar o app usando:
+  import { app } from "./firebase.js"
+* NÃO modificar o script.js principal (apenas ajustar se houver erro crítico)
+* NÃO apagar funcionalidades existentes
+* NÃO transformar o projeto em framework (React, etc)
+
+OBJETIVO:
+Corrigir, completar e garantir que o sistema funcione com:
+
+* Login
+* Cadastro
+* Logout
+* Persistência de dados no Firestore por usuário
+
+TAREFAS:
+
+1. firebase.js:
+
+* Garantir que exporta:
+  export const app
+  export const isFirebaseConfigured = true
+* NÃO alterar a configuração existente
+
+2. auth.js:
+   Implementar usando Firebase Auth (SDK modular via CDN):
+
+* getAuth(app)
+* createUserWithEmailAndPassword
+* signInWithEmailAndPassword
+* signOut
+* onAuthStateChanged
+
+Criar funções:
+
+* createAccount(email, password)
+* loginWithEmail(email, password)
+* logoutUser()
+* observeUser(callback)
+* getAuthErrorMessage(error)
+
+Garantir tratamento de erros amigável (ex: email inválido, senha incorreta, etc)
+
+3. wishlist-store.js:
+   Implementar Firestore usando SDK modular:
+
+Funções obrigatórias:
+
+* fetchUserItems(userId)
+* addUserItem(userId, item)
+* deleteUserItem(userId, itemId)
+* updateUserItem(userId, itemId, data)
+* deleteAllUserItems(userId, items)
+
+Estrutura do banco:
+users/{userId}/items/{itemId}
+
+Requisitos:
+
+* Usar getFirestore(app)
+* Usar collection, addDoc, getDocs, deleteDoc, updateDoc
+* Incluir campo criadoEm ao salvar item
+
+4. Integração:
+
+* Garantir compatibilidade total com script.js existente
+* Corrigir apenas se houver erro de integração
+* Não alterar lógica principal do app
+
+5. Imports:
+
+* Usar Firebase via CDN:
+  https://www.gstatic.com/firebasejs/10.7.1/
+* Garantir que todos os arquivos JS funcionem como módulos
+
+6. HTML:
+
+* Garantir que o script principal esteja como:
+
+  <script type="module" src="script.js"></script>
+
+7. Correções automáticas:
+
+* Corrigir erros de import/export
+* Corrigir uso incorreto de async/await
+* Garantir que não haja duplicação de inicialização do Firebase
+
+8. UX:
+
+* NÃO alterar design existente
+* NÃO remover animações ou layout atual
+
+RESULTADO ESPERADO:
+
+* Usuário consegue criar conta
+* Usuário consegue fazer login
+* Usuário consegue sair da conta
+* Cada usuário vê apenas seus próprios itens
+* Itens são salvos e carregados do Firestore
+* Nenhum erro no console
+
+SAÍDA:
+
+* Fornecer os arquivos corrigidos:
+
+  * auth.js
+  * wishlist-store.js
+  * (ajustes mínimos em firebase.js se necessário)
+* Explicar brevemente o que foi ajustado

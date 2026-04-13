@@ -1,42 +1,35 @@
 import {
   createUserWithEmailAndPassword,
+  getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
-} from "firebase/auth";
-import { auth, isFirebaseConfigured } from "./firebase.js";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { app } from "./firebase.js";
 
-function ensureAuthReady() {
-  if (!isFirebaseConfigured || !auth) {
-    throw new Error("Firebase ainda não foi configurado neste app.");
-  }
-}
+const auth = getAuth(app);
 
 export function observeUser(callback) {
-  ensureAuthReady();
   return onAuthStateChanged(auth, callback);
 }
 
 export async function loginWithEmail(email, password) {
-  ensureAuthReady();
   return signInWithEmailAndPassword(auth, email, password);
 }
 
 export async function createAccount(email, password) {
-  ensureAuthReady();
   return createUserWithEmailAndPassword(auth, email, password);
 }
 
 export async function logoutUser() {
-  ensureAuthReady();
   return signOut(auth);
 }
 
 export function getAuthErrorMessage(error) {
   const code = error?.code || "";
 
-  if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
-    return "Email ou senha inválidos.";
+  if (code.includes("invalid-email")) {
+    return "Digite um email válido.";
   }
 
   if (code.includes("email-already-in-use")) {
@@ -47,9 +40,25 @@ export function getAuthErrorMessage(error) {
     return "A senha precisa ter pelo menos 6 caracteres.";
   }
 
-  if (code.includes("invalid-email")) {
-    return "Digite um email válido.";
+  if (
+    code.includes("invalid-credential") ||
+    code.includes("wrong-password") ||
+    code.includes("user-not-found")
+  ) {
+    return "Email ou senha inválidos.";
   }
 
-  return error?.message || "Não foi possível concluir a autenticação.";
+  if (code.includes("too-many-requests")) {
+    return "Muitas tentativas. Aguarde um pouco e tente novamente.";
+  }
+
+  if (code.includes("network-request-failed")) {
+    return "Falha de conexão. Verifique sua internet e tente novamente.";
+  }
+
+  if (code.includes("operation-not-allowed")) {
+    return "Ative o login por email e senha no Firebase Authentication.";
+  }
+
+  return "Não foi possível concluir a autenticação. Tente novamente.";
 }
